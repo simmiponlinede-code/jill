@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Jill ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(160deg,#2b0a3d,#7a1c4b,#ff4d88);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+section {
+    padding:80px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+h1 {
+    font-size:3.2rem;
+    letter-spacing:2px;
+}
+
+h2 {
+    margin-bottom:20px;
+}
+
+button {
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#d63384;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+    background:#ffe6f0;
+}
+
+.hidden { display:none; }
+
+#mapContainer {
+    position:relative;
+    width:95%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+#mapContainer img {
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.marker {
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#ff2f7d;
+    border-radius:50%;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff99c8;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform:scale(1); }
+    50% { transform:scale(1.4); }
+    100% { transform:scale(1); }
+}
+
+/* Geografisch angepasste Positionen */
+#hungary { top:43%; left:53%; }
+#sweden  { top:20%; left:52%; }
+#france  { top:48%; left:46%; }
+#spain   { top:58%; left:42%; }
+
+#messageBox {
+    margin-top:30px;
+    font-size:1.2rem;
+    min-height:60px;
+}
+
+.star {
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity:0.2; }
+    to { opacity:1; }
+}
+
+.heart {
+    position:fixed;
+    color:rgba(255,255,255,0.6);
+    animation:float 10s linear infinite;
+}
+
+@keyframes float {
+    from { transform:translateY(100vh); opacity:0; }
+    to { transform:translateY(-10vh); opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-112194.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+<h1>Simon & Jill</h1>
+<p>Unsere Geschichte begann 2019 in Ungarn.</p>
+<button onclick="startJourney()">Unsere Reise entdecken</button>
+</section>
+
+<section id="mapSection" class="hidden">
+<h2>Klicke auf die leuchtenden Orte</h2>
+
+<div id="mapContainer">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
+
+<div id="hungary" class="marker" onclick="showText('Ungarn 2019. Der Moment, in dem aus Zufall Schicksal wurde.')"></div>
+<div id="sweden" class="marker" onclick="showText('Schweden. Kühle Luft, warmes Herz, du neben mir.')"></div>
+<div id="france" class="marker" onclick="showText('Frankreich. Zwischen Cafés und Küssen.')"></div>
+<div id="spain" class="marker" onclick="showText('Spanien. Sonne auf der Haut. Liebe im Blick.')"></div>
+
+</div>
+
+<div id="messageBox"></div>
+
+<button onclick="nextPart()">Weiter</button>
+</section>
+
+<section id="finalSection" class="hidden">
+<h2>Und natürlich Theo 🐾</h2>
+<p onclick="theoSpeak()" style="cursor:pointer;">
+Klicke hier, um zu hören, was Theo sagt
+</p>
+
+<p id="theoText"></p>
+
+<h2 style="margin-top:40px;">Jill</h2>
+<p>
+Seit Ungarn ist jeder Ort mit dir besonders.  
+Jede Reise ein Kapitel.  
+Jeder Tag ein kleines Zuhause.
+</p>
+<p style="font-size:1.4rem;">
+Alles Gute zum Valentinstag.  
+Ich liebe dich.  
+Simon
+</p>
+</section>
+
+<script>
+function startJourney(){
+document.getElementById("mapSection").classList.remove("hidden");
+}
+
+function showText(text){
+document.getElementById("messageBox").innerText=text;
+}
+
+function nextPart(){
+document.getElementById("finalSection").classList.remove("hidden");
+confetti();
+}
+
+function theoSpeak(){
+document.getElementById("theoText").innerText=
+"Wo sie ist, bin ich glücklich. Und ich passe immer auf sie auf.";
+}
+
+function createStars(){
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(star);
+}
+}
+createStars();
+
+function createHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),10000);
+},800);
+}
+createHearts();
+
+function confetti(){
+for(let i=0;i<200;i++){
+let conf=document.createElement("div");
+conf.style.position="fixed";
+conf.style.width="6px";
+conf.style.height="6px";
+conf.style.background="hsl("+Math.random()*360+",100%,70%)";
+conf.style.top="0";
+conf.style.left=Math.random()*100+"vw";
+conf.style.animation="fall 3s linear forwards";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),3000);
+}
+}
+
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes fall {
+to { transform: translateY(100vh) rotate(720deg); opacity:0; }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
